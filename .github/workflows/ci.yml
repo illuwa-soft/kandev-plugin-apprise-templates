@@ -1,8 +1,8 @@
 name: CI
 
+# Actions 과금 방지를 위해 수동 실행만 허용한다. 자동 트리거(push·PR·schedule 등)는 끈다.
 on:
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

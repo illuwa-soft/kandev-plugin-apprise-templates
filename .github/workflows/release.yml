@@ -2,23 +2,22 @@ name: release
 
 # Manual releases validate the candidate package before changing main or tags.
 # Pushed release tags run the same checks before GitHub publishes assets.
+# Actions 과금 방지를 위해 수동 실행만 허용한다. 자동 트리거(push·PR·schedule 등)는 끈다.
 on:
-  push:
-    tags:
-      - "v*"
   workflow_dispatch:
     inputs:
       bump:
-        description: "Version bump"
+        description: Version bump
         required: true
         type: choice
         default: patch
         options:
-          - patch
-          - minor
-          - major
+        - patch
+        - minor
+        - major
       dry_run:
-        description: "Calculate the release version without committing, tagging, or publishing"
+        description: Calculate the release version without committing, tagging, or
+          publishing
         required: true
         type: boolean
         default: false
